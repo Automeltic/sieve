@@ -1,0 +1,10 @@
+export { main } from './cli/index';
+export { StaticAnalyzer } from './analysis/static-analyzer';
+export { DynamicInstrumenter } from './analysis/dynamic-instrumenter';
+export { DatabaseManager } from './db/database';
+export { PatchManager } from './patch/patch-manager';
+export { PluginManager } from './plugin/plugin';
+export { ReportGenerator } from './report/report-generator';
+export { ApiServer } from './api/server';
+export { loadConfig, initConfig } from './utils/config';
+export * from './types';

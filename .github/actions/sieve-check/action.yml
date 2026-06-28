@@ -1,0 +1,26 @@
+name: Sieve Dead Code Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  sieve-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Sieve
+        run: npm install -g sieve-cli
+      - name: Run Sieve Analysis
+        run: sieve analyze --json > sieve-results.json
+      - name: Check Threshold
+        run: |
+          COUNT=$(node -e "const d=require('./sieve-results.json'); console.log(d.run.deadCodeCount)")
+          if [ "$COUNT" -gt "10" ]; then
+            echo "::error::Dead code count ($COUNT) exceeds threshold (10)"
+            exit 1
+          fi
+          echo "Dead code count: $COUNT - within threshold"

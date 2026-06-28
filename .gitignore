@@ -1,0 +1,12 @@
+node_modules/
+dist/
+ui/dist/
+ui/node_modules/
+*.db
+*.sqlite
+.env
+coverage/
+test-results/
+playwright-report/
+.vite/
+*.tsbuildinfo
